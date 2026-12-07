@@ -76,7 +76,7 @@ public class HomeIndexDto implements Serializable {
     @Schema(description="昨日同时段毛利润")
     private BigDecimal yesterdayProfit;
 
-    @Schema(description="售后订单待处理数")
+    @Schema(description="待处理售后订单数")
     private Integer todoRefund;
 
     @Schema(description="预约待确认数")
