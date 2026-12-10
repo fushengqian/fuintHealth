@@ -415,8 +415,21 @@
               "style": {
                 "navigationBarTitleText": "奖励说明"
               }
-            }
-       ]
+            },
+      {
+        "path": "lottery/index",
+        "style": {
+          "navigationBarTitleText": "大转盘抽奖"
+        }
+      },
+      {
+        "path": "lottery/my",
+        "style": {
+          "navigationBarTitleText": "我的奖品",
+          "enablePullDownRefresh": true
+        }
+      }
+    ]
       },
       {
          "root": "merchantPages",

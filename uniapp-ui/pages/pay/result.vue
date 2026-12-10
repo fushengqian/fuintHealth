@@ -11,17 +11,28 @@
       <view v-if="false" class="attention">
         <view class="result"><image class="icon" src="/static/pay/success.png"></image>使用失败</view>
       </view>
+      <view v-if="showLottery" class="lottery-entry" @click="goLottery()">
+        <view class="lottery-icon">🎁</view>
+        <view class="lottery-text">
+          <view class="lottery-title">恭喜获得抽奖机会</view>
+          <view class="lottery-desc">点击参与大转盘，赢取好礼</view>
+        </view>
+        <view class="lottery-arrow">去抽奖</view>
+      </view>
       <view class="confirm" @click="doConfirm()">确定</view>
   </view>
 </template>
 
 <script>
   import * as MessageApi from '@/api/message'
+  import * as lotteryApi from '@/api/lottery'
+
   export default {
     data() {
       return {
         amount: 0,
         point: 0,
+        showLottery: false,
       }
     },
 
@@ -32,9 +43,31 @@
       // 当前页面参数
       this.amount = options.amount ? options.amount : 0
       this.point = options.point ? options.point : 0
+      // 查询是否有可参与的抽奖活动及抽奖机会
+      this.checkLottery()
     },
 
     methods: {
+      /**
+       * 检查抽奖入口：有进行中的活动且用户有剩余抽奖机会才显示
+       */
+      checkLottery() {
+        lotteryApi.info({}, { isPrompt: false, load: false }).then((res) => {
+          const data = (res && res.data) || {}
+          this.showLottery = data.statusFlag === 'A' && Number(data.remainChance || 0) > 0
+        }).catch(() => {
+          this.showLottery = false
+        })
+      },
+
+      /**
+       * 跳转抽奖页
+       */
+      goLottery() {
+        uni.navigateTo({ url: '/subPages/lottery/index' })
+      },
+
+
       
       /**
        * 确定
@@ -104,6 +137,41 @@
         width: 100%;
         text-align: center;
         margin-top: 14rpx;
+      }
+      .lottery-entry {
+        display: flex;
+        align-items: center;
+        margin: 40rpx 40rpx 0;
+        padding: 24rpx 28rpx;
+        background: linear-gradient(90deg, #fff7e6, #fff1d6);
+        border: 1rpx solid #ffe0a3;
+        border-radius: 16rpx;
+        .lottery-icon {
+          font-size: 56rpx;
+          line-height: 1;
+          margin-right: 20rpx;
+        }
+        .lottery-text {
+          flex: 1;
+          .lottery-title {
+            font-size: 30rpx;
+            font-weight: bold;
+            color: #a86200;
+          }
+          .lottery-desc {
+            font-size: 24rpx;
+            color: #b98b47;
+            margin-top: 6rpx;
+          }
+        }
+        .lottery-arrow {
+          font-size: 26rpx;
+          color: #fff;
+          background: var(--fuint-theme, #e6a23c);
+          padding: 12rpx 24rpx;
+          border-radius: 30rpx;
+          white-space: nowrap;
+        }
       }
       .confirm {
           flex: 1;

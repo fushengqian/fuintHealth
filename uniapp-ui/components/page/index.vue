@@ -43,6 +43,10 @@
       <block v-if="item.type === 'navBar'">
         <NavBar :itemStyle="item.style" :params="item.params" :dataList="item.dataList" />
       </block>
+      <!-- 抽奖入口 -->
+      <block v-if="item.type === 'lotteryEntry'">
+        <LotteryEntry :itemStyle="item.style" :params="item.params" :dataList="item.dataList" />
+      </block>
       <!-- 商品 -->
       <block v-if="item.type === 'goods'">
         <Goods :itemStyle="item.style" :params="item.params" :dataList="item.dataList" />
@@ -71,6 +75,7 @@
   import Article from './article'
   import Notice from './notice'
   import NavBar from './navBar'
+  import LotteryEntry from './lotteryEntry'
   import Goods from './goods'
   import Blank from './blank'
   import RichText from './richText'
@@ -87,6 +92,7 @@
       Article,
       Notice,
       NavBar,
+      LotteryEntry,
       Goods,
       Blank,
       RichText,
@@ -287,7 +293,7 @@
               obj.name = c.name || ''
               obj.type = c.type || 'C'
               obj.amount = c.amount || 0
-              obj.discount = c.discount || 0
+              obj.content = c.content || 0
               obj.minSendAmount = c.minSendAmount || 0
               obj.gotNum = c.gotNum || 0
               obj.leftNum = c.leftNum || 0
@@ -308,6 +314,16 @@
             if (!style.title) {
               style.title = '领券中心'
             }
+            break
+          case 'lotteryEntry':
+            // 抽奖入口：后台 object 型 data = {iconUrl, title, subtitle, btnText, url}
+            dataList = [{
+              iconUrl: this.normalizeImage(data.iconUrl),
+              title: data.title || '抽奖中心',
+              subtitle: data.subtitle || '',
+              btnText: data.btnText || '去抽奖',
+              url: data.url || 'subPages/lottery/index'
+            }]
             break
           case 'window':
           case 'guide':
