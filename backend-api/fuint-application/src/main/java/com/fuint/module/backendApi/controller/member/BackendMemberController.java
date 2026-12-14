@@ -279,6 +279,17 @@ public class BackendMemberController extends BaseController {
     }
 
     /**
+     * 获取会员统计数据
+     */
+    @Operation(summary="获取会员统计数据")
+    @RequestMapping(value = "/statistics/{id}", method = RequestMethod.GET)
+    @CrossOrigin
+    @PreAuthorize("@pms.hasPermission('member:index')")
+    public ResponseObject statistics(@PathVariable("id") Integer id) {
+        return getSuccessResult(memberService.getMemberStatistics(id));
+    }
+
+    /**
      * 获取会员设置
      */
     @Operation(summary="获取会员设置")
@@ -545,7 +556,7 @@ public class BackendMemberController extends BaseController {
         MultipartHttpServletRequest multipartRequest = (MultipartHttpServletRequest) request;
         MultipartFile file = multipartRequest.getFile("file");
         String filePath = uploadService.saveUploadFile(request, file);
-        Boolean result = memberService.importMember(file, accountInfo, filePath);
+        MemberImportResultDto result = memberService.importMember(file, accountInfo, filePath);
 
         return getSuccessResult(result);
     }
